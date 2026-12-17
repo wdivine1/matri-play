@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4a1f3d" />
+    <meta name="description" content="MATRI - Protection Beyond Birth: Culturally responsive maternal health platform for Black birthing people and underserved communities" />
+    <link rel="manifest" href="/matri-play/manifest.json" />
+    <title>MATRI - Protection Beyond Birth</title>
+    <script>
+      (function () {
+        var hash = window.location.hash || '';
+        if (hash.indexOf('type=recovery') === -1) return;
+        try { sessionStorage.setItem('matri_password_recovery', '1'); } catch (e) {}
+        if (window.location.pathname !== '/auth') {
+          window.location.replace('/auth' + window.location.search + hash);
+        }
+      })();
+    </script>
+    
+    <meta property="og:title" content="MATRI - Protection Beyond Birth" />
+    <meta property="og:description" content="MATRI - Protection Beyond Birth: Culturally responsive maternal health platform for Black birthing people and underserved communities" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lovable_dev" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <script type="module" crossorigin src="/matri-play/assets/index-DHZnFWig.js"></script>
+    <link rel="stylesheet" crossorigin href="/matri-play/assets/index-DvBHRvYB.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+      // Register service worker for PWA functionality
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
